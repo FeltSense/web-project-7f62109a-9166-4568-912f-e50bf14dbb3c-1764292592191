@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🎨 DESIGN CONTRACT - Brand Colors & Fonts */
+:root {
+  /* Typography */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  
+  /* Brand Colors - USE THESE! */
+  --brand-primary: theme('colors.orange.600');
+  --brand-primary-hover: theme('colors.orange.700');
+  --brand-secondary: theme('colors.slate.900');
+  --brand-accent: theme('colors.lime.400');
+  --brand-primary-light: theme('colors.orange.50');
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* 🎨 DESIGN CONTRACT ENFORCED CLASSES */
+/* Use these in components for consistency! */
+.text-brand-primary {
+  color: var(--brand-primary);
+}
+
+.bg-brand-primary {
+  background-color: var(--brand-primary);
+}
+
+.bg-brand-primary-light {
+  background-color: var(--brand-primary-light);
+}
+
+.border-brand-primary {
+  border-color: var(--brand-primary);
+}
+
+/* Premium Fitness Typography */
+.heading-primary {
+  @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1];
+}
+
+.heading-secondary {
+  @apply text-3xl md:text-4xl font-bold tracking-tight leading-[1.1];
+}
+
+.heading-tertiary {
+  @apply text-xl md:text-2xl font-semibold;
+}
+
+/* Premium Card Styles */
+.card-premium {
+  @apply bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300;
+}
+
+/* Premium Button Styles */
+.btn-primary {
+  @apply bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-xl px-8 py-4 transition-all duration-300 shadow-sm hover:shadow-md;
+}
+
+.btn-secondary {
+  @apply bg-transparent border-2 border-orange-600 text-orange-600 hover:bg-orange-600 hover:text-white font-semibold rounded-xl px-8 py-4 transition-all duration-300;
+}
+
+/* Section Spacing */
+.section-padding {
+  @apply py-24 md:py-32;
+}
+
+.container-premium {
+  @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-12;
+}
+
+/* Accent Highlights */
+.accent-highlight {
+  @apply text-lime-400;
+}
+
+/* Dark Section Text */
+.dark-section-text {
+  @apply text-slate-400;
+}
+
+/* Selection Color */
+::selection {
+  background-color: theme('colors.orange.600');
+  color: white;
+}
+
+/* Smooth Image Loading */
+img {
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Focus States for Accessibility */
+a:focus-visible,
+button:focus-visible {
+  @apply outline-none ring-2 ring-orange-600 ring-offset-2;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: theme('colors.slate.100');
+}
+
+::-webkit-scrollbar-thumb {
+  background: theme('colors.orange.600');
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.orange.700');
+}
